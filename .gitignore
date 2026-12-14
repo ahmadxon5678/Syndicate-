@@ -1,0 +1,32 @@
+*.iml
+.gradle
+.kotlin
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+
+# Secrets and machine-specific config. Never commit these.
+local.properties
+keystore.properties
+*.jks
+*.keystore
+app/google-services.json
+
+# Release binaries are published on GitHub Releases, not in git.
+/release
+*.apk
+*.aab
+
+# Local tooling and scratch files
+/.agents
+mcp_config.json
+current_dump.xml
+
+# Internal working notes
+CLAUDE.md
+CLAUDE_IMPROVEMENT_TASKS.md
+PHASE10_HANDOVER.md
+PRODUCT_AUDIT_REPORT.md

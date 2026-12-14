@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Syndicate</string>
+    <string name="widget_description">Your streak and today\'s mission, lit by Ember</string>
+    <string name="widget_ember_description">Ember, your streak companion</string>
+</resources>

@@ -1,0 +1,50 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.62"
+        android:scaleY="0.62">
+        <path android:pathData="M57,6C59,24 76,31 84,49C91,65 83,102 54,102C28,102 16,78 23,58C28,46 39,43 43,31C45,39 47,43 52,45C58,34 60,20 57,6Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:endX="54"
+                    android:endY="6"
+                    android:startX="54"
+                    android:startY="102"
+                    android:type="linear">
+                    <item
+                        android:color="#FFE5391F"
+                        android:offset="0" />
+                    <item
+                        android:color="#FFFF6A2B"
+                        android:offset="0.55" />
+                    <item
+                        android:color="#FFFFB938"
+                        android:offset="1" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:pathData="M55,46C57,57 70,62 72,75C74,88 66,99 54,99C42,99 34,88 37,76C39,69 44,66 47,60C49,64 51,65 53,66C55,60 56,53 55,46Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:endX="54"
+                    android:endY="46"
+                    android:startX="54"
+                    android:startY="99"
+                    android:type="linear">
+                    <item
+                        android:color="#FFFFB938"
+                        android:offset="0" />
+                    <item
+                        android:color="#FFFFF0B8"
+                        android:offset="1" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+</vector>

@@ -1,0 +1,77 @@
+rules_version = '2';
+
+// Paste this into Firebase Console > Firestore Database > Rules, then Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function me() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isFounder() {
+      return signedIn() &&
+        request.auth.uid in get(/databases/$(database)/documents/config/admin).data.founderUids;
+    }
+
+    // Teammates may only touch the reward, nudge and reaction fields of each other's records.
+    function onlyChanges(fields) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(fields);
+    }
+
+    match /users/{uid} {
+      allow get: if signedIn();
+      allow list: if signedIn() && resource.data.syndicateId == me().syndicateId;
+      allow create, delete: if signedIn() && request.auth.uid == uid;
+      allow update: if signedIn() && (
+        request.auth.uid == uid ||
+        onlyChanges(['earnedMinutes', 'totalMinutesEarned', 'lastNudgeAt', 'lastNudgeFrom'])
+      );
+    }
+
+    match /syndicates/{id} {
+      // Readable when signed in so an invite code can be looked up before joining.
+      allow read: if signedIn();
+      allow create: if signedIn() && request.auth.uid in request.resource.data.memberUids;
+      allow update: if signedIn() && (
+        request.auth.uid in resource.data.memberUids ||
+        (onlyChanges(['memberUids']) && request.auth.uid in request.resource.data.memberUids)
+      );
+    }
+
+    match /tasks/{id} {
+      allow read: if signedIn() && (
+        resource.data.userId == request.auth.uid ||
+        resource.data.syndicateId == me().syndicateId
+      );
+      allow create: if signedIn() && request.resource.data.userId == request.auth.uid;
+      allow delete: if signedIn() && resource.data.userId == request.auth.uid;
+      allow update: if signedIn() && (
+        resource.data.userId == request.auth.uid ||
+        (resource.data.syndicateId == me().syndicateId &&
+          onlyChanges(['status', 'verifiedByUid', 'reactions', 'proofPhotoBase64', 'userDisplayName',
+                       'passedMidTaskCheckIn', 'missedMidTaskCheckIn', 'aiConfidenceScore',
+                       'aiAuditVerdict', 'aiAuditReason']))
+      );
+    }
+
+    match /feedback/{id} {
+      allow create: if signedIn();
+      allow read: if isFounder();
+    }
+
+    match /config/admin {
+      // Only founders can read this, so the app learns "not a founder" from a denied read.
+      allow read: if signedIn() && request.auth.uid in resource.data.founderUids;
+      allow write: if false;
+    }
+
+    match /config/beta {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+  }
+}
