@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>The accountability app you can't lie to.</b><br>
-  Commit to a mission, prove it with a live photo, let your friends and an AI check it,<br>
+  Commit to a mission, prove it with a live photo, let your friends and AI check it,<br>
   and keep distracting apps locked until the work is done.
 </p>
 
